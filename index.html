@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Estratégico de Mercaderismo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chosen Palette: Warm Beige & Slate -->
+  <!-- Application Structure Plan: A tab-based SPA dashboard with five thematic sections (Summary, Category Analysis, Competitive Threats, Points of Sale, Action Plan). This structure moves away from a linear presentation format to a user-driven, task-oriented exploration, allowing managers to quickly access the information most relevant to them (e.g., jump directly to underperforming stores). Interactions include tabbed navigation and dynamic charts. -->
+  <!-- Visualization & Content Choices: Summary uses KPI cards for immediate impact. Category Analysis uses a Chart.js grouped bar chart to clearly show the gap between our sales and regional growth. Threats are visualized with a horizontal bar chart for easy ranking. PDVs are in a filterable HTML table for detailed drill-down. The Action Plan uses styled cards for clarity. This avoids information overload and guides the user from high-level insights to detailed actions. CONFIRM: NO SVG/Mermaid. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdfbf7;
+      color: #334155;
+    }
+
+    .nav-link {
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link.active {
+      border-bottom-color: #c2410c;
+      color: #c2410c;
+      font-weight: 600;
+    }
+
+    .kpi-card {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 400px;
+      max-height: 50vh;
+    }
+
+    .status-red {
+      background-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .status-yellow {
+      background-color: #fef08a;
+      color: #a16207;
+    }
+
+    .status-green {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <div class="min-h-screen">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-2xl font-bold text-slate-800">Dashboard Estratégico de Mercaderismo</h1>
+        <p class="text-sm text-slate-500">Modelo "Actúa Clientes" | Análisis de Septiembre 2025</p>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+      <div class="px-4 py-6 sm:px-0">
+        <nav class="flex border-b border-slate-200 mb-6 space-x-4 sm:space-x-8">
+          <a href="#" class="nav-link active py-4 px-1 text-sm font-medium text-slate-600 hover:text-orange-800" data-tab="resumen">Resumen Ejecutivo</a>
+          <a href="#" class="nav-link py-4 px-1 text-sm font-medium text-slate-600 hover:text-orange-800" data-tab="categorias">Análisis de Categoría</a>
+          <a href="#" class="nav-link py-4 px-1 text-sm font-medium text-slate-600 hover:text-orange-800" data-tab="amenazas">Amenazas y Marcas</a>
+          <a href="#" class="nav-link py-4 px-1 text-sm font-medium text-slate-600 hover:text-orange-800" data-tab="pdv">Puntos de Venta</a>
+          <a href="#" class="nav-link py-4 px-1 text-sm font-medium text-slate-600 hover:text-orange-800" data-tab="plan">Plan de Acción</a>
+        </nav>
+
+        <div id="resumen" class="tab-content active">
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-2">Mensaje Clave del Mes</h2>
+              <p class="text-slate-600">Este mes presenta una situación crítica de mercado, marcada por una pérdida de participación en categorías clave debido a una combinación de agresividad competitiva y fallos en la ejecución en el punto de venta. La acción inmediata es crucial para revertir la tendencia.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="kpi-card p-6">
+                <h3 class="font-semibold text-slate-800">🔴 Amenaza Principal</h3>
+                <p class="text-3xl font-bold text-red-700 mt-2">+221%</p>
+                <p class="text-slate-500 mt-1">Crecimiento explosivo del competidor **BIANCHI** en Chocolates Barra, impactando directamente a nuestra marca **JUMBO**.</p>
+              </div>
+              <div class="kpi-card p-6">
+                <h3 class="font-semibold text-slate-800">🟡 Oportunidad Urgente</h3>
+                <p class="text-3xl font-bold text-amber-600">Rectificar</p>
+                <p class="text-slate-500 mt-1">La ejecución de **SELLO ROJO** y **MATIZ** en PDVs clave donde el mercado regional sí está creciendo. Hay una brecha de oportunidad desaprovechada.</p>
+              </div>
+              <div class="kpi-card p-6">
+                <h3 class="font-semibold text-slate-800">📊 Semáforo del Período</h3>
+                <div class="mt-4 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-600">Desempeño de Categoría</span>
+                    <span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-600">Nivel de Amenazas</span>
+                    <span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-3">Scorecard de Riesgos y Prioridades</h2>
+              <div class="bg-white shadow rounded-lg overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dimensión Estratégica</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Hallazgo Crítico</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Semáforo</th>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Acciones Clave</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-slate-200">
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">Amenaza Competitiva</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Crecimiento BIANCHI (+221%)</td>
+                      <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span></td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Neutralizar display agresivo.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">Desempeño Marca Propia</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">SELLO ROJO vs. Mercado Creciente</td>
+                      <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span></td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Auditar y corregir facing/stock.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">Punto de Venta Clave</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">MXM09 CIUDAD: Múltiples Frentes</td>
+                      <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span></td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Intervención táctica y seguimiento diario.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">Oportunidad Regional</td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">SUPERVAQUITA: No capitaliza Antioquia</td>
+                      <td class="px-6 py-4 whitespace-nowrap"><span class="status-yellow text-xs font-semibold px-2 py-1 rounded-full">AMARILLO</span></td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Desarrollar cross-selling y promociones.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="categorias" class="tab-content">
+          <h2 class="text-xl font-semibold text-slate-700 mb-2">Desempeño por Categoría: Brecha vs. Mercado</h2>
+          <p class="text-slate-600 max-w-3xl mb-6">Este gráfico compara la variación de ventas de nuestras marcas con el crecimiento (o decrecimiento) total de la región para la misma subcategoría. Una brecha negativa grande indica que estamos perdiendo participación en un mercado que, en algunos casos, está en pleno crecimiento.</p>
+          <div class="bg-white p-4 sm:p-6 rounded-lg shadow">
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="amenazas" class="tab-content">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-2">Top Amenazas Competitivas</h2>
+              <p class="text-slate-600 mb-6">Ranking de competidores basado en crecimiento porcentual anormalmente alto. Un crecimiento superior al 50% indica una estrategia agresiva en el punto de venta que requiere atención inmediata.</p>
+              <div class="bg-white p-4 sm:p-6 rounded-lg shadow">
+                <div class="chart-container" style="height: 350px; max-height: 40vh;">
+                  <canvas id="threatsChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-2">Desempeño Marcas Propias</h2>
+              <p class="text-slate-600 mb-6">Nuestras marcas más afectadas y las acciones recomendadas para recuperar su posición. La recuperación es directamente proporcional a la calidad de la ejecución en campo.</p>
+              <div class="space-y-4">
+                <div class="kpi-card p-4 border-l-4 border-red-500">
+                  <h3 class="font-semibold text-slate-800">SELLO ROJO (Café Estándar)</h3>
+                  <p class="text-sm text-slate-500 mt-1"><strong class="text-red-600">Impacto: -10.09%</strong> en PDVs críticos.</p>
+                  <p class="text-sm text-slate-600 mt-2"><strong>Acción Urgente:</strong> Auditoría de facing, out of stock y precios en `MXM`.</p>
+                </div>
+                <div class="kpi-card p-4 border-l-4 border-red-500">
+                  <h3 class="font-semibold text-slate-800">MATIZ (Café Premium)</h3>
+                  <p class="text-sm text-slate-500 mt-1"><strong class="text-red-600">Impacto: -7.07%</strong> en PDVs críticos.</p>
+                  <p class="text-sm text-slate-600 mt-2"><strong>Acción Alta:</strong> Revisar posicionamiento vs. JUAN VALDEZ en `SUPERVAQUITA`.</p>
+                </div>
+                <div class="kpi-card p-4 border-l-4 border-red-700">
+                  <h3 class="font-semibold text-slate-800">JUMBO (Chocolates Barras)</h3>
+                  <p class="text-sm text-slate-500 mt-1"><strong class="text-red-800">Impacto: -24.71%</strong> en PDVs críticos.</p>
+                  <p class="text-sm text-slate-600 mt-2"><strong>Acción Crítica:</strong> Plan de choque vs. BIANCHI en `MXM`.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdv" class="tab-content">
+          <h2 class="text-xl font-semibold text-slate-700 mb-2">Puntos de Venta Críticos</h2>
+          <p class="text-slate-600 max-w-3xl mb-6">Listado de los puntos de venta que concentran la mayor cantidad de alertas y requieren intervención inmediata. `MXM09 CIUDAD` es actualmente el epicentro de la actividad competitiva y de nuestras mayores pérdidas de participación.</p>
+          <div class="bg-white shadow rounded-lg overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Formato</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">PDV</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Región</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Alertas Activas</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Categorías Afectadas</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Nivel de Riesgo</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-slate-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">MXM</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">MXM09 CIUDAD</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">SANTANDERES</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-center text-red-700">3</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Café Molido, G. Chocolates</td>
+                  <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">Máxima Prioridad</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">SUPERVAQUITA</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">POBLADO</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">ANTIOQUIA</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-center text-red-700">2</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Café Molido Estándar/Premium</td>
+                  <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">SUPERVAQUITA</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">LA 33</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">ANTIOQUIA</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-center text-red-700">2</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Café Molido Estándar/Premium</td>
+                  <td class="px-6 py-4 whitespace-nowrap"><span class="status-red text-xs font-semibold px-2 py-1 rounded-full">ROJO</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">MXM</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">MXM15 CARACO</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">SANTANDERES</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-center text-amber-700">1</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">G. Chocolates - Barras</td>
+                  <td class="px-6 py-4 whitespace-nowrap"><span class="status-yellow text-xs font-semibold px-2 py-1 rounded-full">AMARILLO</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="plan" class="tab-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-2">Plan de Acción Inmediata (Próximos 7 Días)</h2>
+              <div class="mt-4 space-y-4">
+                <div class="kpi-card p-5">
+                  <span class="status-red text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">DEFENDER</span>
+                  <h3 class="font-semibold text-slate-800">Operación "Frenar a BIANCHI"</h3>
+                  <p class="text-sm text-slate-600 mt-2">Visita urgente a `MXM15 CARACO` y `MXM09 CIUDAD` para re-negociar/ajustar display de JUMBO y contrarrestar visibilidad de BIANCHI.</p>
+                  <p class="text-xs text-slate-400 mt-3">Responsable: Gerentes de Zona MXM</p>
+                </div>
+                <div class="kpi-card p-5">
+                  <span class="status-red text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">DEFENDER</span>
+                  <h3 class="font-semibold text-slate-800">Doble Facing Sello Rojo</h3>
+                  <p class="text-sm text-slate-600 mt-2">Asegurar que SELLO ROJO tenga al menos doble facing visible en `POBLADO` y `LA 33` (Supervaquita).</p>
+                  <p class="text-xs text-slate-400 mt-3">Responsable: Mercaderistas de Ruta Crítica</p>
+                </div>
+                <div class="kpi-card p-5">
+                  <span class="status-yellow text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">ANALIZAR</span>
+                  <h3 class="font-semibold text-slate-800">Auditoría de Precios Competitivos</h3>
+                  <p class="text-sm text-slate-600 mt-2">Recolectar PVP de TOSTAO y JUAN VALDEZ en los 5 PDVs de alto riesgo para análisis comparativo.</p>
+                  <p class="text-xs text-slate-400 mt-3">Responsable: Analista de Precios</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold text-slate-700 mb-2">Oportunidades a Mediano Plazo</h2>
+              <div class="mt-4 space-y-4">
+                <div class="kpi-card p-5">
+                  <span class="status-green text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">OPTIMIZAR</span>
+                  <h3 class="font-semibold text-slate-800">Capitalizar Crecimiento Regional</h3>
+                  <p class="text-sm text-slate-600 mt-2">Desarrollar un "Plan de Sinergia de Categoría" para MATIZ (Café Premium) en SUPERVAQUITA, vinculando con categorías complementarias.</p>
+                  <p class="text-xs text-slate-400 mt-3">Responsable: Trade Marketing</p>
+                </div>
+                <div class="kpi-card p-5">
+                  <span class="status-red text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">OPTIMIZAR</span>
+                  <h3 class="font-semibold text-slate-800">Proyecto "Recuperación Café MXM"</h3>
+                  <p class="text-sm text-slate-600 mt-2">La pérdida proyectada de <strong class="text-slate-800">$402.615</strong> en Café Molido en MXM debe ser el KPI prioritario del equipo de Santanderes para el próximo trimestre.</p>
+                  <p class="text-xs text-slate-400 mt-3">Responsable: Gerencia Comercial Santanderes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const tabContents = document.querySelectorAll('.tab-content');
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navLinks.forEach(nav => nav.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          link.classList.add('active');
+          const activeTab = document.getElementById(link.dataset.tab);
+          if (activeTab) {
+            activeTab.classList.add('active');
+          }
+        });
+      });
+      const formatPercent = (value) => (value * 100).toFixed(2) + '%';
+      const categoryData = {
+        labels: ['CAFÉ MOLIDO - ESTÁNDAR', 'CAFÉ MOLIDO - PREMIUM', 'G. CHOCOLATES - BARRAS'],
+        datasets: [{
+            label: 'Variación Propia',
+            data: [-5.18, -7.07, -24.71],
+            backgroundColor: 'rgba(59, 130, 246, 0.7)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 1
+          },
+          {
+            label: 'Variación Regional',
+            data: [24.03, 30.25, -39.29],
+            backgroundColor: 'rgba(249, 115, 22, 0.7)',
+            borderColor: 'rgba(249, 115, 22, 1)',
+            borderWidth: 1
+          }
+        ]
+      };
+      const ctxCategory = document.getElementById('categoryChart')?.getContext('2d');
+      if (ctxCategory) {
+        new Chart(ctxCategory, {
+          type: 'bar',
+          data: categoryData,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    let label = context.dataset.label || '';
+                    if (label) {
+                      label += ': ';
+                    }
+                    if (context.parsed.y !== null) {
+                      label += context.parsed.y.toFixed(2) + '%';
+                    }
+                    return label;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: function(value) {
+                    return value + '%';
+                  }
+                },
+                title: {
+                  display: true,
+                  text: 'Porcentaje de Variación'
+                }
+              },
+              x: {
+                ticks: {
+                  callback: function(value) {
+                    const label = this.getLabelForValue(value);
+                    if (label.length > 20) {
+                      return label.substring(0, 20) + '...';
+                    }
+                    return label;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+      const threatsData = {
+        labels: ['BIANCHI (SUPER)', 'TOSTAO (TOSTAO)', 'JUAN VALDEZ (PROCAFECOL)'],
+        datasets: [{
+          label: 'Crecimiento Competitivo (%)',
+          data: [221.41, 76.18, 55.12],
+          backgroundColor: [
+            'rgba(220, 38, 38, 0.7)',
+            'rgba(220, 38, 38, 0.5)',
+            'rgba(251, 146, 60, 0.7)'
+          ],
+          borderColor: [
+            'rgba(220, 38, 38, 1)',
+            'rgba(220, 38, 38, 1)',
+            'rgba(251, 146, 60, 1)'
+          ],
+          borderWidth: 1
+        }]
+      };
+      const ctxThreats = document.getElementById('threatsChart')?.getContext('2d');
+      if (ctxThreats) {
+        new Chart(ctxThreats, {
+          type: 'bar',
+          data: threatsData,
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              title: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return 'Crecimiento: ' + context.parsed.x.toFixed(2) + '%';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: 'Crecimiento Competitivo (%)'
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
+
+<h1>👋 Hello World!</h1>
+    
+  </body>
+  
+</html>
